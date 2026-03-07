@@ -1,11 +1,15 @@
 from dataclasses import dataclass
-
-from pygame import Vector2 as vec
+from tkinter import Scale
 
 @dataclass
 class GameConfig:
-    width: int = 960
-    height: int = 540
-    fps: int = 60
-    title: str = "Game State Template"
+    title: str = "Tetris"
 
+    window_width: int = 320
+    window_height: int = 320
+    window_scale:float = 2.0
+    window_size: tuple = (window_width*window_scale, window_height*window_scale)
+
+    fps: int = 60
+
+    bg_color:tuple = (24,20,37)

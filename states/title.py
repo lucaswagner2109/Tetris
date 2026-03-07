@@ -17,7 +17,7 @@ class Title(State):
     def update(self, dt):
         pass
 
-    def draw(self, screen):
+    def draw(self):
         pass
 
     def __repr__(self):

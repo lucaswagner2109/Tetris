@@ -14,7 +14,7 @@ class State():
     def update(self, dt):
         pass
 
-    def draw(self, screen):
+    def draw(self):
         pass
 
 class StateStack():
@@ -48,10 +48,10 @@ class StateStack():
         if s:
             s.update(dt)
 
-    def draw(self, screen):
+    def draw(self):
         s = self.peek()
         if s:
-            s.draw(screen)
+            s.draw()
 
     def empty(self):
         return not self._stack
