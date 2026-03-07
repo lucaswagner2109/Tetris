@@ -14,8 +14,7 @@ class ShapeController:
         self.shape = None
 
     def move_shape(self, dir, rot):
-        if rot:
-            self.r_idx = (self.r_idx + 1) % 4
+        self.r_idx = (self.r_idx + rot) % 4
         new_shape_pos = vec(
             self.shape.pos.x + dir.x * TetrisConfig.block_size, 
             self.shape.pos.y + dir.y * TetrisConfig.block_size

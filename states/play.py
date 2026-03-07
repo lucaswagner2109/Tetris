@@ -27,7 +27,7 @@ class Play(State):
         pass
 
     def update(self, dt):
-        dir, rot = self.input.get()
+        dir, rot = self.input.get(dt)
         self.controller.move_shape(dir, rot)
         self.all_sprites.update()
 
