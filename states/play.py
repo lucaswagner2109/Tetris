@@ -1,15 +1,23 @@
 from core.state import State
 from core.scene import Scene
+from core.input import Input
 from tetris.shape import Shape
+from tetris.controller import ShapeController
+
+from pygame import Vector2 as vec
 
 class Play(State):
     def on_enter(self):
         self.all_sprites = Scene()
+        self.input = Input()
+        self.controller = ShapeController()
 
-        Shape(
-            type="I",
-            pos=(160,160),
-            groups=self.all_sprites
+        self.controller.set_shape(
+            Shape(
+                type="I",
+                pos=vec(160,160),
+                groups=self.all_sprites
+            )
         )
 
     def on_exit(self):
@@ -19,6 +27,8 @@ class Play(State):
         pass
 
     def update(self, dt):
+        dir = self.input.get()
+        self.controller.move_shape(dir)
         self.all_sprites.update()
 
     def draw(self):
