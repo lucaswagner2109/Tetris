@@ -1,7 +1,7 @@
 import pygame, sys
 from core.config import *
 from core.state import StateStack
-
+from utils.debug import draw_info
 
 class Game:
     def __init__(self):
@@ -30,6 +30,9 @@ class Game:
             self.screen.fill(GameConfig.bg_color)
             self.states.update(dt)
             self.states.draw()
+  
+            if self.debug:
+                draw_info(self.states.peek())
 
             pygame.display.update()
 
