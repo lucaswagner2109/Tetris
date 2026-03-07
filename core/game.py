@@ -2,6 +2,7 @@ import pygame, sys
 from core.config import *
 from core.state import StateStack
 
+
 class Game:
     def __init__(self):
         pygame.init()
@@ -13,6 +14,9 @@ class Game:
         self.states = StateStack()
         
     def run(self, debug):
+
+        self.debug = debug
+
         while not self.states.empty():
             dt = self.clock.tick(GameConfig.fps) / 1000.0
 
@@ -26,9 +30,7 @@ class Game:
             self.screen.fill(GameConfig.bg_color)
             self.states.update(dt)
             self.states.draw()
-            pygame.display.flip()
-            
-            if debug:
-                print(self.states.peek())
+
+            pygame.display.update()
 
         pygame.quit()

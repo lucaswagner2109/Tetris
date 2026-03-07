@@ -12,4 +12,5 @@ class GameConfig:
 
     fps: int = 60
 
-    bg_color:tuple = (24,20,37)
+    bg_color:tuple = ( 24, 20, 37)
+    tx_color:tuple = (252,252,252)
