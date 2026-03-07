@@ -1,20 +1,19 @@
 import pygame
 from pygame import Vector2 as vec
+
+from tetris.config import TetrisConfig
 from utils.timer import Timer
 
 class Input:
     def __init__(self):
-        self.dir = vec()
-        self.rot = vec()
-
-        # Need to look at this again
-        self.h_timer = Timer(interval=0.25)
-        self.r_timer = Timer(interval=0.25)
+        self.h_timer = Timer(interval=TetrisConfig.h_interval)
+        self.v_timer = Timer(interval=TetrisConfig.v_interval)
+        self.r_timer = Timer(interval=TetrisConfig.r_interval)
 
     def get(self, dt):
         keys = pygame.key.get_pressed()
 
-        x_inp = 0
+        x_inp, y_inp = 0, 0
         if self.h_timer.tick(dt):
             if keys[pygame.K_LEFT]:
                 x_inp = -1
@@ -23,15 +22,17 @@ class Input:
                 x_inp = 1
                 self.h_timer.reset()
 
-        rot = 0
+        if self.v_timer.tick(dt):
+            y_inp = 1
+            self.v_timer.reset()
+
+        r_dir = 0
         if self.r_timer.tick(dt):
             if keys[pygame.K_UP]:
-                rot = 1
+                r_dir = 1
                 self.r_timer.reset()
             if keys[pygame.K_DOWN]:
-                rot = -1
+                r_dir = -1
                 self.r_timer.reset()
 
-        self.dir.x = x_inp
-        self.rot = rot
-        return self.dir, self.rot
+        return vec(x_inp, y_inp), r_dir
