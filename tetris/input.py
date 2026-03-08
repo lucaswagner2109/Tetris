@@ -23,7 +23,7 @@ class Input:
                 self.h_timer.reset()
 
         if self.v_timer.tick(dt):
-            y_inp = 1
+            y_inp = 0
             self.v_timer.reset()
 
         r_dir = 0

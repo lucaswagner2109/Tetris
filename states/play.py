@@ -1,8 +1,11 @@
 from core.state import State
 from core.scene import Scene
-
+from tetris.config import TetrisConfig
 from tetris.shape import Shape
 from tetris.controller import ShapeController
+from tetris.grid import Grid
+
+from sprites.block import Block
 
 from pygame import Vector2 as vec
 
@@ -13,11 +16,15 @@ class Play(State):
 
         self.controller.set_shape(
             Shape(
-                type="T",
+                type="S",
                 pos=vec(80,16),
                 groups=self.all_sprites
             )
         )
+        self.grid = Grid(
+            pos=TetrisConfig.grid_pos,
+            size=TetrisConfig.grid_size
+            )
 
     def on_exit(self):
         pass

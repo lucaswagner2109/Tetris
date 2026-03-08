@@ -2,7 +2,6 @@ from tetris.config import TetrisConfig
 from sprites.block import Block
 
 class Shape:
-
     def __init__(self, type, pos, groups):
         self.type = type
         self.pos = pos

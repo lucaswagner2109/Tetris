@@ -4,7 +4,6 @@ from tetris.input import Input
 from tetris.config import TetrisConfig
 
 class ShapeController:
-
     def __init__(self):
         self.shape = None
 

@@ -4,7 +4,7 @@ from os.path import join
 from utils.support import import_image
 
 class Block(pygame.sprite.Sprite):
-    def __init__(self, pos, color, groups=None):
+    def __init__(self, pos, color="grey", groups=None):
         super().__init__(groups)
         file_name = f"{color}_block.png"
         path = join("assets","graphics",file_name)
